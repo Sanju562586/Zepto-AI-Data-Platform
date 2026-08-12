@@ -1,8 +1,11 @@
 import pandas as pd
 import os
 
-INPUT_FILE = "data/cleaned_books.csv" 
-OUTPUT_FILE = "data/books_converted.csv"
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+INPUT_FILE = BASE_DIR / "data" / "cleaned_books.csv" 
+OUTPUT_FILE = BASE_DIR / "data" / "books_converted.csv"
 
 GBP_TO_INR_RATE = 105.50
 

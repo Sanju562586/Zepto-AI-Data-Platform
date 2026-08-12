@@ -5,8 +5,11 @@ import csv
 import os
 from urllib.parse import urljoin
 
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
 BASE_URL = "https://books.toscrape.com/"
-OUTPUT_FILE = "data/raw_books.csv"
+OUTPUT_FILE = BASE_DIR / "data" / "raw_books.csv"
 
 CATEGORY_URLS = {
     "Travel": "https://books.toscrape.com/catalogue/category/books/travel_2/index.html",

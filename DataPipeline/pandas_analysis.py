@@ -2,8 +2,11 @@ import sqlite3
 import pandas as pd
 import os
 
-DATABASE_FILE = "database/books.db"
-OUTPUT_DIR = "outputs"
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+DATABASE_FILE = BASE_DIR / "database" / "books.db"
+OUTPUT_DIR = BASE_DIR / "outputs"
 
 def main():
     print("=" * 70)

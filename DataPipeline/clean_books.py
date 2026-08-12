@@ -1,8 +1,11 @@
 import pandas as pd
 import os
 
-INPUT_FILE = "data/raw_books.csv" 
-OUTPUT_FILE = "data/cleaned_books.csv"
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+INPUT_FILE = BASE_DIR / "data" / "raw_books.csv" 
+OUTPUT_FILE = BASE_DIR / "data" / "cleaned_books.csv"
 
 RATING_MAP = {
     "One": 1,
@@ -17,9 +20,9 @@ def clean_price(df):
         raise FileNotFoundError(f"Input file '{INPUT_FILE}' not found.")
 
     df["price_gbp"] = (
-        df['price'].astype(str).str.replace("Â£", "").str.strip()
+        df['price'].astype(str).str.replace(r"[^\d.]", "", regex=True).str.strip()
     )
-
+    
     df['price_gbp'] = pd.to_numeric(
         df['price_gbp'], errors='coerce'
     )

@@ -1,7 +1,10 @@
 import sqlite3
 import os
 
-DATABASE_FILE = 'database/books.db'
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+DATABASE_FILE = BASE_DIR / 'database' / 'books.db'
 
 def create_database():
     print("=" * 60) 

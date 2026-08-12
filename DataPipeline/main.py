@@ -1,5 +1,8 @@
 import subprocess
 import sys
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
 
 PIPELINE_STEPS = [
     ("1. Scraping books", "scrape_books.py"),
@@ -20,8 +23,10 @@ def run_step(step_number, description, script_name):
     print("=" * 70)
 
     try:
+        script_path = BASE_DIR / script_name
         subprocess.run(
-            [sys.executable, script_name],
+            [sys.executable, str(script_path)],
+            cwd=str(BASE_DIR),
             check=True
         )
 

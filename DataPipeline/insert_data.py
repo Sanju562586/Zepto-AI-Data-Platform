@@ -2,8 +2,11 @@ import sqlite3
 import pandas as pd 
 import os 
 
-INPUT_FILE = "data/books_converted.csv" 
-DATABASE_FILE = "database/books.db"
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+INPUT_FILE = BASE_DIR / "data" / "books_converted.csv" 
+DATABASE_FILE = BASE_DIR / "database" / "books.db"
 
 def insert_data():
     print("=" * 60) 
