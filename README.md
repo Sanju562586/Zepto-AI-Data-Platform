@@ -55,6 +55,7 @@ CapstoneProject/
 │   ├── .dockerignore                   # Docker build exclusion rules
 │   └── README.md                       # Module 3 documentation
 │
+├── requirements.txt                    # Project-wide Python dependencies specification
 └── README.md                           # Root platform documentation
 ```
 
@@ -86,8 +87,7 @@ source venv/bin/activate
 Install required packages across all modules:
 
 ```bash
-pip install -r SupportAssistant/requirements.txt
-pip install requests beautifulsoup4 pandas numpy seaborn matplotlib scikit-learn imbalanced-learn joblib
+pip install -r requirements.txt
 ```
 
 ---
