@@ -200,16 +200,6 @@ Invoke-RestMethod -Uri "http://127.0.0.1:7860/ask" -Method Post -ContentType "ap
 
 ---
 
-## Grading and Compliance Baseline Matrix
-
-| Module | Component | Marks | Graded Baseline Requirements | Compliance Status |
-| :--- | :--- | :---: | :--- | :---: |
-| **Module 1** | Data Pipeline | 25 | BeautifulSoup scraping, 70+ books, 5 categories, median imputation, 1 GBP = 105.50 INR fixed rate, 2-table PK/FK SQLite schema, 6 SQL queries, `pd.merge` equivalence | COMPLIANT |
-| **Module 2** | Analytics Pipeline | 50 | Titanic profiling, threshold rules, IQR outliers, fare skewness (`mean>median>mode`), 6x6 correlation matrix, 4+ charts, z-score check, stratified split, leakage-free `ColumnTransformer`, LR/DT/RF models, `plot_tree`, SMOTE on train fold, `RandomForestClassifier(oob_score=True)` tuning, Linear Regression with residual plot, `joblib` export | COMPLIANT |
-| **Module 3** | Support Assistant | 25 | 8 policy docs, local `all-MiniLM-L6-v2` embeddings, persistent ChromaDB, LangGraph StateGraph, keyword intent routing, `MOCK_LLM=1` offline baseline, Pydantic validation, FastAPI `/ask` endpoint, Dockerfile | COMPLIANT |
-| **Total** | **Full Platform** | **100** | **Comprehensive Capstone Requirement Satisfaction** | **100 / 100 MARKS** |
-
----
 
 ## License and Project Information
 
